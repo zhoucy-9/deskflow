@@ -30,8 +30,9 @@ jobs:
 
       - name: 3. Build and package DEB
         run: |
+          git config --global --add safe.directory '*'
           mkdir build && cd build
-          cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+          cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DINPUTLEAP_USE_QT6=OFF -DINPUTLEAP_BUILD_TESTS=OFF
           make -j$(nproc)
           cpack -G DEB
 
