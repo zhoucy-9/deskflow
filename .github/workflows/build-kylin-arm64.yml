@@ -23,16 +23,17 @@ jobs:
           wget -q https://github.com/Kitware/CMake/releases/download/v3.29.6/cmake-3.29.6-linux-aarch64.sh
           sh cmake-3.29.6-linux-aarch64.sh --prefix=/usr/local --skip-license
 
-      - name: 2. Checkout code
+      - name: 2. Checkout Qt5 compatible version (v2.4.0)
         uses: actions/checkout@v4
         with:
+          ref: v2.4.0
           submodules: recursive
 
       - name: 3. Build and package DEB
         run: |
           git config --global --add safe.directory '*'
           mkdir build && cd build
-          cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DINPUTLEAP_USE_QT6=OFF -DINPUTLEAP_BUILD_TESTS=OFF
+          cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DINPUTLEAP_BUILD_TESTS=OFF
           make -j$(nproc)
           cpack -G DEB
 
