@@ -1,0 +1,40 @@
+name: Build Input Leap for Kylin V10 (ARM64)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ubuntu2004-arm64:
+    runs-on: ubuntu-24.04-arm
+    container:
+      image: ubuntu:20.04
+      options: --user root
+
+    steps:
+      - name: 1. Install dependencies
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y git cmake build-essential pkg-config \
+            qtbase5-dev qttools5-dev libqt5svg5-dev \
+            libx11-dev libxtst-dev libxext-dev libxinerama-dev libxrandr-dev \
+            libssl-dev libavahi-compat-libdnssd-dev libcurl4-openssl-dev \
+            libgdk-pixbuf2.0-dev libnotify-dev file
+
+      - name: 2. Checkout code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: 3. Build and package DEB
+        run: |
+          mkdir build && cd build
+          cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+          make -j$(nproc)
+          cpack -G DEB
+
+      - name: 4. Upload DEB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: input-leap-kylin-arm64
+          path: build/*.deb
