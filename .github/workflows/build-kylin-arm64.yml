@@ -36,6 +36,7 @@ jobs:
           cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DINPUTLEAP_BUILD_TESTS=OFF -DCPACK_PACKAGE_CONTACT="builder@local" -DCPACK_DEBIAN_PACKAGE_SHLIBDEPS=ON
           make -j$(nproc)
           cpack -G DEB
+          apt-get download libavahi-compat-libdnssd1
 
       - name: 4. Upload DEB artifact
         uses: actions/upload-artifact@v4
